@@ -6,7 +6,7 @@ authors = ["Alan Somers <asomers@gmail.com>"]
 license = "MIT OR Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/asomers/mio-aio"
-rust-version = "1.71"
+rust-version = "1.85"
 description = """
 POSIX AIO bindings for mio
 """
