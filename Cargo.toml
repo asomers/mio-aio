@@ -3,7 +3,7 @@ name = "mio-aio"
 edition = "2021"
 version = "2.0.2"
 authors = ["Alan Somers <asomers@gmail.com>"]
-license = "MIT/Apache-2.0"
+license = "MIT OR Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/asomers/mio-aio"
 rust-version = "1.71"
@@ -32,8 +32,6 @@ nix = {version = ">=0.30.0,<0.33.0", default-features = false, features = ["aio"
 pin-project-lite = "0.2.0"
 
 [dev-dependencies]
-assert-impl = "0.1"
 mio = { version = "1.2", features = ["os-poll"] }
 nix = {version = ">=0.30.0,<0.33.0", default-features = false, features = ["aio", "event", "feature"] }
-sysctl = "0.6"
 tempfile = "3.4"

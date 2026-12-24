@@ -16,21 +16,16 @@ mio = "1.2"
 
 ## Usage
 
-Usage of this crate is based on the `mio_aio::AioCb` type, which is a wrapper
-around `nix::AioCb`.  You can create one using constructors that are similar to
-what `nix` provides.  Registration is the same as any `mio` type, except that
-`AioCb` must be individually registered.  The underlying file does not get
-registered with `mio`.  Once registered, you can issue the `AioCb` using
-methods that wrap the `nix` type: `read`, `write`, etc.  After `mio`'s `poll`
-method returns the event, call `AioCb::aio_return` to get the final status.  At
-this point, the kernel has forgotten about the `AioCb`.  There is no need to
-deregister it (though deregistration does not hurt).
-
+Each operation is a `mio::event::Source`: `ReadAt`, `WriteAt`, `ReadvAt`,
+`WritevAt`, or `Fsync`.  Create one with a constructor such as
+`Source::read_at`, register it with `Interest::AIO`, pin it, then call
+`SourceApi::submit`.  After `mio`'s `poll` returns the event, call
+`SourceApi::aio_return` for the final status.  At that point the kernel has
+forgotten about the operation.
 
 # Platforms
 
-`mio-aio` works on FreeBSD.  It will probably also work on DragonflyBSD.
-It does not work on Linux or MacOS.
+`mio-aio` works on FreeBSD.  It does not work on Linux or MacOS.
 
 Unfortunately, Linux includes a poor implementation of POSIX AIO that emulates
 asynchronous I/O in glibc using userland threads.  Worse, epoll(2) can't
