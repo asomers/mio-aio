@@ -40,26 +40,25 @@ jobs:
         shell: freebsd {0}
         run: |
           . $HOME/.cargo/env
-          cargo +${{ matrix.rust_version }} build
+          cargo +${{ matrix.rust_version }} build --all-features
       - name: Test
-        if: matrix.rust_version == 'nightly'
         shell: freebsd {0}
         run: |
           . $HOME/.cargo/env
-          cargo +${{ matrix.rust_version }} test
+          cargo +${{ matrix.rust_version }} test --all-features
       - name: Doc
         if: matrix.rust_version == 'nightly'
         shell: freebsd {0}
         run: |
           . $HOME/.cargo/env
-          cargo +${{ matrix.rust_version }} doc --no-deps
+          cargo +${{ matrix.rust_version }} doc --no-deps --all-features
       - name: Clippy
         if: matrix.rust_version == 'nightly'
         shell: freebsd {0}
         run: |
           . $HOME/.cargo/env
           rustup component add clippy
-          cargo +${{ matrix.rust_version }} clippy --all-targets -- -D warnings
+          cargo +${{ matrix.rust_version }} clippy --all-targets --all-features -- -D warnings
       - name: Fmt
         if: matrix.rust_version == 'nightly'
         shell: freebsd {0}
@@ -80,4 +79,4 @@ jobs:
         run: |
           . $HOME/.cargo/env
           cargo +${{ matrix.rust_version }} update -Zdirect-minimal-versions
-          cargo +${{ matrix.rust_version }} check --all-targets
+          cargo +${{ matrix.rust_version }} check --all-targets --all-features

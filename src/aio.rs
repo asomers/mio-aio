@@ -62,8 +62,8 @@ pub trait SourceApi {
 
     /// Actually start the I/O operation.
     ///
-    /// After calling this method and until [`SourceApi::aio_return`] returns
-    /// `Ok`, the structure may not be moved in memory.
+    /// After calling this method and until [`SourceApi::aio_return`] is
+    /// called, the structure may not be moved in memory.
     fn submit(self: Pin<&mut Self>) -> nix::Result<()>;
 }
 

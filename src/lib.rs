@@ -14,6 +14,8 @@
 // This lint is unhelpful.  See
 // https://github.com/rust-lang/rust-clippy/discussions/14256
 #![allow(clippy::doc_overindented_list_items)]
+#[cfg(not(target_os = "freebsd"))]
+compile_error!("mio-aio is supported on FreeBSD only");
 
 mod aio;
 
