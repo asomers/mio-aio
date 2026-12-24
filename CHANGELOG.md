@@ -1,3 +1,10 @@
+## [Unreleased] - ReleaseDate
+
+### Changed
+
+- Raised MSRV to 1.85.0
+  ([#58](https://github.com/asomers/mio-aio/pull/58))
+
 ## [2.0.2] - 2026-11-17
 
 ### Fixed
